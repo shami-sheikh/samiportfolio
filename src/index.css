@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* when using fixed navbar, ensure sections aren’t hidden under it */
+section {
+  scroll-margin-top: 6rem; /* adjust if navbar height changes */
+}
+
+
+@keyframes g1 {
+  0%   { transform: translateX(-3px); }
+  50%  { transform: translateX( 3px); }
+  100% { transform: translateX(   0); }
+}
+@keyframes g2 {
+  0%   { transform: translateX( 3px); }
+  50%  { transform: translateX(-3px); }
+  100% { transform: translateX(   0); }
+}
+
+.glitch { position: relative; }
+
+.glitch:hover::before,
+.glitch:hover::after {
+  content: attr(data-t);
+  position: absolute;
+  top: 0; left: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.glitch:hover::before {
+  color: #AAFF00;
+  clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%);
+  animation: g1 0.3s steps(1) infinite;
+}
+.glitch:hover::after {
+  color: #fff;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  animation: g2 0.3s steps(1) infinite;
+}
