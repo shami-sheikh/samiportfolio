@@ -49,8 +49,9 @@ function Contact() {
           style={{ WebkitTextStroke: "2px #AAFF00" }}
           data-t="TALK."
         >
-          TALK.
+          TALK. 
         </h1>
+        <p className="mt-3 glitch" data-t="hire me">hire me</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
